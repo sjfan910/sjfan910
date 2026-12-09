@@ -29,8 +29,8 @@ full-stack web apps, and simulations that run in the browser.
 </td>
 <td width="50%" valign="top">
 <a href="https://superkush06.github.io/aquatic-twin/"><img src="assets/aquatic-twin.gif" width="100%" alt="3D model of Lake Erie with an algal bloom spreading over 15 simulated days"></a>
-<br><b><a href="https://superkush06.github.io/aquatic-twin/">Lake Erie digital twin</a></b> · hackathon, team of 3 · <a href="https://github.com/sjfan910/grokathon2026">source</a>
-<br><sub>Heat, phosphorus, algae and oxygen solved live on a <b>128×48×12</b> grid in the browser. I built the NOAA bathymetry pipeline and the cleanup cost model.</sub>
+<br><b><a href="https://superkush06.github.io/aquatic-twin/">Lake Erie digital twin</a></b> · BDBI × SpaceXSI Grokathon, team of 3 · <a href="https://github.com/sjfan910/grokathon2026">source</a>
+<br><sub>Temperature, phosphorus, algae, oxygen, toxin and oil solved live in the browser on NOAA's real lakebed, with wind-driven currents (<b>128×48×12</b> grid, 30 simulated days in <b>~1.5 s</b>). A Gemini operator ranks cleanup plans by running each on a copy of the solver. I built the bathymetry pipeline and the cost model, sourced from the IJC's <b>$65M</b> estimate for the 2014 Toledo bloom.</sub>
 </td>
 </tr>
 </table>
