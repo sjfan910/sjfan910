@@ -43,7 +43,7 @@ full-stack web apps, and simulations that run in the browser.
 | [Mood Creature](https://github.com/sjfan910/CNN-Sentiment-Analysis) | CNN trained from scratch, running live on a Raspberry Pi with a camera and OLED face | **85.67%** on FER2013 |
 | [QuantiHack '26 market maker](https://github.com/sjfan910/marketmind-quantihack) | Autonomous market maker: inventory skew, volatility-aware spreads, FastAPI dashboard | **Finalist** |
 | [3D neural network visualiser](https://github.com/sjfan910/react-MLP-visualisation) | Draw a digit and watch a 784-64-32-10 MLP's activations update in WebGL | Live in the browser |
-| EDA cognitive load prediction | Predicts cognitive load from electrodermal activity (PhysioNet n-back) | Published, CCIR 2025 |
+| [EDA cognitive load prediction](https://www.shijiafan.com/eda_music.pdf) | Predicts cognitive load from electrodermal activity (PhysioNet n-back) | Published, CCIR 2025 |
 | [Boggle engine](https://github.com/sjfan910/mygamefailed6767) | Trie-pruned DFS finds every word; beam search powers hints | 172K-word dictionary |
 
 ## Experience
