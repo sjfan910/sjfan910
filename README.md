@@ -23,9 +23,9 @@ full-stack web apps, and simulations that run in the browser.
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="https://learntogive.net"><img src="assets/learntogive.png" width="100%" alt="LearnToGive's live impact stats"></a>
-<br><b><a href="https://learntogive.net">LearnToGive</a></b> · CTO · <a href="https://github.com/sjfan910/ltg-website">source</a>
-<br><sub>Built and shipped the whole platform: booking, tutor sign-up, donations, live impact stats and a Gemini assistant. React + TypeScript. <b>$3,908</b> raised, <b>83</b> students in 5 countries.</sub>
+<a href="https://bcpublication.org/index.php/SJOHSS/article/view/9024"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/paper-dark.svg"><img src="assets/paper-light.svg" width="100%" alt="EEG, EOG and facial signals feed a fusion classifier at 97.5% accuracy, which drives a Transformer-XL music generator at 1.71 perplexity"></picture></a>
+<br><b><a href="https://bcpublication.org/index.php/SJOHSS/article/view/9024">Multimodal emotion recognition</a></b> · published 2025
+<br><sub>Fuses EEG, EOG and facial signals to read a patient's mood at <b>97.5%</b> accuracy, beating the FDMER and MISA baselines, then generates matching music with Transformer-XL (<b>1.71</b> perplexity). Tested at a UK hospice.</sub>
 </td>
 <td width="50%" valign="top">
 <a href="https://superkush06.github.io/aquatic-twin/"><img src="assets/aquatic-twin.gif" width="100%" alt="3D model of Lake Erie with an algal bloom spreading over 15 simulated days"></a>
@@ -39,7 +39,7 @@ full-stack web apps, and simulations that run in the browser.
 
 | Project | What it does | Result |
 | :-- | :-- | :-- |
-| [Multimodal emotion recognition](https://bcpublication.org/index.php/SJOHSS/article/view/9024) | Fuses facial, EEG and EOG signals, paired with a Transformer-XL music generator; tested in a UK hospice | **97.5%** accuracy · published 2025 |
+| [LearnToGive](https://learntogive.net) | Nonprofit tutoring platform I built as CTO: booking, tutor sign-up, donations, live impact stats ([source](https://github.com/sjfan910/ltg-website)) | **$3,908** raised, **83** students |
 | [Mood Creature](https://github.com/sjfan910/CNN-Sentiment-Analysis) | CNN trained from scratch, running live on a Raspberry Pi with a camera and OLED face | **85.67%** on FER2013 |
 | [QuantiHack '26 market maker](https://github.com/sjfan910/marketmind-quantihack) | Autonomous market maker: inventory skew, volatility-aware spreads, FastAPI dashboard | **Finalist** |
 | [3D neural network visualiser](https://github.com/sjfan910/react-MLP-visualisation) | Draw a digit and watch a 784-64-32-10 MLP's activations update in WebGL | Live in the browser |

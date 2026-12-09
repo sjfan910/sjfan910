@@ -113,6 +113,49 @@ def tools(theme):
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{y - 8}" viewBox="0 0 {WIDTH} {y - 8}">{"".join(rows)}</svg>'
 
 
+def paper(theme):
+    """Pipeline figure for the multimodal emotion paper, same aspect as the Lake Erie GIF so the cells line up."""
+    t = THEMES[theme]
+    w, h = 800, 549
+    font = "font-family=\"-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif\""
+    txt = lambda x, y, s, size=15, fill=None, weight=400, anchor="start": (
+        f'<text x="{x}" y="{y}" fill="{fill or t["ink"]}" font-size="{size}" font-weight="{weight}" '
+        f'text-anchor="{anchor}" {font}>{s}</text>')
+    box = lambda x, y, bw, bh: f'<rect x="{x}" y="{y}" width="{bw}" height="{bh}" rx="12" fill="{t["bg"]}" stroke="{t["line"]}" stroke-width="1.5"/>'
+    def arrow(x1, y1, x2, y2):
+        deg = np.degrees(np.arctan2(y2 - y1, x2 - x1))
+        return (f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{t["muted"]}" stroke-width="2"/>'
+                f'<path d="M0 0 l-10 -5 v10 z" fill="{t["muted"]}" transform="translate({x2} {y2}) rotate({deg:.1f})"/>')
+    # Schematic traces for the three input signals (illustrative shapes, not recorded data).
+    xs = np.linspace(0, 1, 120)
+    traces = [np.sin(xs * 9) * 0.35 + np.sin(xs * 23) * 0.15,                       # EEG: mixed rhythms
+              np.where((xs % 0.33) < 0.05, 0.8, 0.0) - 0.4 + np.sin(xs * 4) * 0.1,  # EOG: blink spikes
+              np.tanh(np.sin(xs * 5) * 2) * 0.35]                                   # facial expression intensity
+    out = [f'<rect width="{w}" height="{h}" rx="12" fill="{t["bg"]}"/>']
+    labels = [("EEG", "brain activity"), ("EOG", "eye movement"), ("Face", "expression")]
+    for i, ((name, sub), tr) in enumerate(zip(labels, traces)):
+        y = 70 + i * 140
+        out.append(box(30, y, 230, 110))
+        out.append(txt(48, y + 30, name, 17, weight=700) + txt(100, y + 30, sub, 13, t["muted"]))
+        pts = " ".join(f"{48 + 194 * x:.1f},{y + 72 - 30 * v:.1f}" for x, v in zip(xs, tr))
+        out.append(f'<polyline points="{pts}" fill="none" stroke="{t["dots"][i]}" stroke-width="2"/>')
+        out.append(arrow(262, y + 55, 318, 274))
+    out.append(box(320, 194, 200, 160))
+    out.append(txt(420, 232, "Fusion classifier", 16, weight=700, anchor="middle"))
+    out.append(txt(420, 290, "97.5%", 40, t["dots"][0], 700, "middle"))
+    out.append(txt(420, 318, "accuracy, beats", 13, t["muted"], anchor="middle"))
+    out.append(txt(420, 336, "FDMER and MISA", 13, t["muted"], anchor="middle"))
+    out.append(arrow(522, 274, 568, 274))
+    out.append(box(570, 194, 200, 160))
+    out.append(txt(670, 232, "Transformer-XL", 16, weight=700, anchor="middle"))
+    out.append(txt(670, 290, "1.71", 40, t["dots"][1], 700, "middle"))
+    out.append(txt(670, 318, "perplexity, generates", 13, t["muted"], anchor="middle"))
+    out.append(txt(670, 336, "music for the mood", 13, t["muted"], anchor="middle"))
+    out.append(txt(670, 420, "Tested at Hospice in the Weald, UK", 13, t["muted"], anchor="middle"))
+    out.append(txt(670, 440, "Published 2025", 13, t["muted"], anchor="middle"))
+    return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">{"".join(out)}</svg>'
+
+
 def rule(theme):
     t = THEMES[theme]
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="14" viewBox="0 0 {WIDTH} 14">'
@@ -130,6 +173,7 @@ def main():
         (OUT / f"header-{theme}.svg").write_text(header(theme, x, y, params, accuracy))
         (OUT / f"tools-{theme}.svg").write_text(tools(theme))
         (OUT / f"rule-{theme}.svg").write_text(rule(theme))
+        (OUT / f"paper-{theme}.svg").write_text(paper(theme))
     print(f"train accuracy {accuracy:.3f}")
 
 
